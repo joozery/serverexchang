@@ -10,6 +10,9 @@ app.use(express.json());
 const rateRoutes = require("./routes/rates");
 app.use("/api/rates", rateRoutes);
 
-app.listen(5770, () => {
-  console.log("🚀 Server running at http://localhost:5000");
+// ✅ ใช้ PORT จาก Heroku หรือ fallback เป็น 5770
+const PORT = process.env.PORT || 5770;
+
+app.listen(PORT, () => {
+  console.log(`🚀 Server running on port ${PORT}`);
 });
