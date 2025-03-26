@@ -5,7 +5,7 @@ const db = mysql.createConnection({
     host: "145.223.21.117",
     user: "debian-sys-maint",
     password: "Str0ngP@ssw0rd!",
-    database: "ptstock"
+    database: "exchang"
 });
 
 db.connect((err) => {
