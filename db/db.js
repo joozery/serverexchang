@@ -1,16 +1,23 @@
 const mysql = require("mysql2");
 
-// 📌 ตั้งค่าการเชื่อมต่อ MySQL
-const db = mysql.createConnection({
-    host: "145.223.21.117",
-    user: "debian-sys-maint",
-    password: "Str0ngP@ssw0rd!",
-    database: "exchang"
+// ✅ ใช้ createPool แทน createConnection
+const pool = mysql.createPool({
+  host: "145.223.21.117",
+  user: "debian-sys-maint",
+  password: "Str0ngP@ssw0rd!",
+  database: "exchang",
+  waitForConnections: true,
+  connectionLimit: 10, // 👈 ตั้งได้ตามปริมาณ concurrent user
+  queueLimit: 0
 });
 
-db.connect((err) => {
-    if (err) throw err;
-    console.log("✅ Connected to MySQL Database!");
+pool.getConnection((err, connection) => {
+  if (err) {
+    console.error("❌ MySQL Pool connection failed:", err);
+  } else {
+    console.log("✅ Connected to MySQL using pool!");
+    connection.release(); // คืน connection กลับ pool
+  }
 });
 
-module.exports = db;
+module.exports = pool;
